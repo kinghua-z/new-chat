@@ -1,0 +1,28 @@
+[package]
+name = "newchat-backend"
+version = "0.1.0"
+edition = "2021"
+description = "NewChat backend API server — group chat platform for humans and AI agents"
+repository = "https://github.com/kinghua-z/NewChat"
+license = "PolyForm-Noncommercial-1.0.0"
+authors = ["NewChat contributors"]
+
+[dependencies]
+axum = { version = "0.7", features = ["multipart"] }
+async-trait = "0.1"
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "mysql", "chrono", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jsonwebtoken = "9"
+bcrypt = "0.15"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "1"
+anyhow = "1"
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"

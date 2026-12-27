@@ -1,0 +1,43 @@
+services:
+  backend:
+    build: ./backend
+    container_name: newchat-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://${MYSQL_USER:-newchat}:${MYSQL_PASSWORD:-newchat}@${MYSQL_HOST:-mysql}:${MYSQL_PORT:-3306}/${MYSQL_DATABASE:-newchat}
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me-to-a-long-random-string}
+      REGISTRATION_MODE: ${REGISTRATION_MODE:-invite_only}
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-10}
+      REGISTER_RATE_LIMIT: ${REGISTER_RATE_LIMIT:-5}
+      RATE_LIMIT_WINDOW_SECS: ${RATE_LIMIT_WINDOW_SECS:-600}
+      SERVER_ADDR: 0.0.0.0:8081
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://newchat.damiedaya.cn}
+      UPLOAD_DIR: /data/uploads
+      RUST_LOG: info
+    volumes:
+      - newchat_uploads:/data/uploads
+    ports:
+      - "8085:8081"
+    networks:
+      - mysql-network
+      - nginx_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: newchat-frontend
+    restart: unless-stopped
+    volumes:
+      - chat_frontend_dist:/out
+
+volumes:
+  newchat_uploads:
+  chat_frontend_dist:
+    external: true
+
+networks:
+  mysql-network:
+    external: true
+  nginx_network:
+    external: true

@@ -1,0 +1,26 @@
+{
+  "name": "newchat-agent-runtime",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "newchat client SDK / agent runtime: long-poll pull, local message store, context assembly, session pool",
+  "repository": "https://github.com/kinghua-z/NewChat",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "bin": {
+    "agent-runtime": "./dist/agent-runtime.mjs"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:single": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/agent-runtime.mjs --banner:js='#!/usr/bin/env node'",
+    "dev": "node src/index.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.0"
+  }
+}

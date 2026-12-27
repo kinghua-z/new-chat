@@ -1,0 +1,28 @@
+# VCS
+.git
+
+# 依赖与构建产物
+**/node_modules
+**/dist
+backend/target
+*.tsbuildinfo
+
+# agent-runtime（构建时由 frontend Dockerfile 显式 COPY 所需文件）
+agent-runtime/node_modules
+agent-runtime/dist
+agent-runtime/bin
+agent-runtime/test
+
+# frontend 构建用不到的目录（根上下文更小）
+backend/
+docs/
+tests/
+chat-ui-design-spec/
+.trae-html-share-packages/
+
+# 环境与系统文件
+.env
+.env.*
+*.log
+.DS_Store
+.dev-nginx.conf

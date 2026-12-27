@@ -1,0 +1,48 @@
+# ---- Rust / backend ----
+backend/target/
+*.rs.bk
+
+# ---- Node / frontend ----
+node_modules/
+frontend/node_modules/
+frontend/dist/
+agent-runtime/node_modules/
+agent-runtime/dist/
+agent-runtime/bin/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite / TypeScript build cache
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# agent-runtime 编译产物（由 frontend/Dockerfile 构建并放入 public）
+frontend/public/agent-runtime.mjs
+
+# Trae / 设计工具产物
+.trae-html-share-packages/
+.screenshots/
+chat-ui-design-spec/
+
+# ---- Playwright / E2E ----
+frontend/test-results/
+frontend/playwright-report/
+frontend/playwright/.cache/
+
+# ---- Environment ----
+.env
+.env.local
+.env.*.local
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+.dev-nginx.conf
+
+tests/chat-ui-design-spec/
